@@ -11,6 +11,7 @@ import {
   selectIsInEditMode,
   setMainEditorContentTrigger,
 } from "../../../redux/slices/sessionSlice";
+import { t } from "../../../i18n";  // 导入国际化函数
 import InputToolbar, { ToolbarOptions } from "../InputToolbar";
 import { ComboBoxItem } from "../types";
 import { DragOverlay } from "./DragOverlay";

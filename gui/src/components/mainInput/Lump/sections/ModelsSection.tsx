@@ -3,6 +3,7 @@ import { ModelDescription } from "core";
 import { useContext } from "react";
 import { useAuth } from "../../../../context/Auth";
 import { IdeMessengerContext } from "../../../../context/IdeMessenger";
+import { t } from "../../../../i18n"; // 导入国际化函数
 import ModelRoleSelector from "../../../../pages/config/ModelRoleSelector";
 import { useAppDispatch, useAppSelector } from "../../../../redux/hooks";
 import {
@@ -55,8 +56,8 @@ export function ModelsSection() {
     <div>
       <div className="text-[${getFontSize() - 1}px] grid grid-cols-1 gap-x-2 gap-y-1 pb-2 sm:grid-cols-[auto_1fr]">
         <ModelRoleSelector
-          displayName="Chat"
-          description="Used in the chat interface"
+          displayName={t('modelRoles.chat')}
+          description={t('modelRoles.chatDescription')}
           models={config.modelsByRole.chat}
           selectedModel={
             selectedChatModel
@@ -70,8 +71,8 @@ export function ModelsSection() {
           onSelect={(model) => handleChatModelSelection(model)}
         />
         <ModelRoleSelector
-          displayName="Autocomplete"
-          description="Used to generate code completion suggestions"
+          displayName={t('modelRoles.autocomplete')}
+          description={t('modelRoles.autocompleteDescription')}
           models={config.modelsByRole.autocomplete}
           selectedModel={config.selectedModelByRole.autocomplete}
           onSelect={(model) => handleRoleUpdate("autocomplete", model)}
@@ -79,30 +80,30 @@ export function ModelsSection() {
         {/* Jetbrains has a model selector inline */}
         {!jetbrains && (
           <ModelRoleSelector
-            displayName="Edit"
-            description="Used for inline edits"
+            displayName={t('modelRoles.edit')}
+            description={t('modelRoles.editDescription')}
             models={config.modelsByRole.edit}
             selectedModel={config.selectedModelByRole.edit}
             onSelect={(model) => handleRoleUpdate("edit", model)}
           />
         )}
         <ModelRoleSelector
-          displayName="Apply"
-          description="Used to apply generated codeblocks to files"
+          displayName={t('modelRoles.apply')}
+          description={t('modelRoles.applyDescription')}
           models={config.modelsByRole.apply}
           selectedModel={config.selectedModelByRole.apply}
           onSelect={(model) => handleRoleUpdate("apply", model)}
         />
         <ModelRoleSelector
-          displayName="Embed"
-          description="Used to generate and query embeddings for the @codebase and @docs context providers"
+          displayName={t('modelRoles.embed')}
+          description={t('modelRoles.embedDescription')}
           models={config.modelsByRole.embed}
           selectedModel={config.selectedModelByRole.embed}
           onSelect={(model) => handleRoleUpdate("embed", model)}
         />
         <ModelRoleSelector
-          displayName="Rerank"
-          description="Used for reranking results from the @codebase and @docs context providers"
+          displayName={t('modelRoles.rerank')}
+          description={t('modelRoles.rerankDescription')}
           models={config.modelsByRole.rerank}
           selectedModel={config.selectedModelByRole.rerank}
           onSelect={(model) => handleRoleUpdate("rerank", model)}

@@ -10,6 +10,8 @@ import { Select } from "../../components/gui/Select";
 import ToggleSwitch from "../../components/gui/Switch";
 import { useAuth } from "../../context/Auth";
 import { IdeMessengerContext } from "../../context/IdeMessenger";
+// 导入国际化工具
+import { t } from "../../i18n";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { updateConfig } from "../../redux/slices/configSlice";
 import { getFontSize } from "../../util";
@@ -107,7 +109,7 @@ export function UserSettingsForm() {
           <div className="flex flex-col">
             <div className="flex flex-col gap-4 py-6">
               <div>
-                <h2 className="mb-2 mt-0">User settings</h2>
+                <h2 className="mb-2 mt-0">{t('userSettings.title')}</h2>
               </div>
 
               <div className="flex flex-col gap-4">
@@ -118,7 +120,7 @@ export function UserSettingsForm() {
                       showSessionTabs: !showSessionTabs,
                     })
                   }
-                  text="Show Session Tabs"
+                  text={t('userSettings.showSessionTabs')}
                 />
                 <ToggleSwitch
                   isToggled={codeWrap}
@@ -127,7 +129,7 @@ export function UserSettingsForm() {
                       codeWrap: !codeWrap,
                     })
                   }
-                  text="Wrap Codeblocks"
+                  text={t('userSettings.wrapCodeblocks')}
                 />
 
                 <ToggleSwitch
@@ -137,7 +139,7 @@ export function UserSettingsForm() {
                       showChatScrollbar: !showChatScrollbar,
                     })
                   }
-                  text="Show Chat Scrollbar"
+                  text={t('userSettings.showChatScrollbar')}
                 />
                 <ToggleSwitch
                   isToggled={readResponseTTS}
@@ -146,18 +148,9 @@ export function UserSettingsForm() {
                       readResponseTTS: !readResponseTTS,
                     })
                   }
-                  text="Text-to-Speech Output"
+                  text={t('userSettings.textToSpeechOutput')}
                 />
 
-                {/* <ToggleSwitch
-                    isToggled={useChromiumForDocsCrawling}
-                    onToggle={() =>
-                      handleUpdate({
-                        useChromiumForDocsCrawling: !useChromiumForDocsCrawling,
-                      })
-                    }
-                    text="Use Chromium for Docs Crawling"
-                  /> */}
                 <ToggleSwitch
                   isToggled={!disableSessionTitles}
                   onToggle={() =>
@@ -165,7 +158,7 @@ export function UserSettingsForm() {
                       disableSessionTitles: !disableSessionTitles,
                     })
                   }
-                  text="Enable Session Titles"
+                  text={t('userSettings.enableSessionTitles')}
                 />
                 <ToggleSwitch
                   isToggled={!displayRawMarkdown}
@@ -174,7 +167,7 @@ export function UserSettingsForm() {
                       displayRawMarkdown: !displayRawMarkdown,
                     })
                   }
-                  text="Format Markdown"
+                  text={t('userSettings.formatMarkdown', "Format Markdown")}
                 />
 
                 <ToggleSwitch
@@ -184,7 +177,7 @@ export function UserSettingsForm() {
                       allowAnonymousTelemetry: !allowAnonymousTelemetry,
                     })
                   }
-                  text="Allow Anonymous Telemetry"
+                  text={t('userSettings.allowAnonymousTelemetry', "Allow Anonymous Telemetry")}
                 />
 
                 <ToggleSwitch
@@ -194,7 +187,7 @@ export function UserSettingsForm() {
                       disableIndexing: !disableIndexing,
                     })
                   }
-                  text="Enable Indexing"
+                  text={t('userSettings.enableIndexing', "Enable Indexing")}
                 />
 
                 {/* <ToggleSwitch
@@ -208,7 +201,7 @@ export function UserSettingsForm() {
                   /> */}
 
                 <label className="flex items-center justify-between gap-3">
-                  <span className="text-left">Font Size</span>
+                  <span className="text-left">{t('userSettings.fontSize')}</span>
                   <NumberInput
                     value={fontSize}
                     onChange={(val) =>
@@ -223,7 +216,7 @@ export function UserSettingsForm() {
 
                 <label className="flex items-center justify-between gap-3">
                   <span className="line-clamp-1 text-left">
-                    Multiline Autocompletions
+                    {t('userSettings.multilineAutocompletions', "Multiline Autocompletions")}
                   </span>
                   <Select
                     value={useAutocompleteMultilineCompletions}
@@ -250,7 +243,7 @@ export function UserSettingsForm() {
                   }}
                 >
                   <div className="flex items-center justify-between">
-                    <span>Disable autocomplete in files</span>
+                    <span>{t('userSettings.disableAutocompleteInFiles')}</span>
                     <div className="flex items-center gap-2">
                       <Input
                         value={formDisableAutocomplete}
@@ -285,7 +278,7 @@ export function UserSettingsForm() {
                     </div>
                   </div>
                   <span className="text-vsc-foreground-muted text-lightgray self-end text-xs">
-                    Comma-separated list of path matchers
+                    {t('userSettings.commaSeperatedList')}
                   </span>
                 </form>
               </div>

@@ -1,4 +1,5 @@
 import { By, WebDriver, WebView } from "vscode-extension-tester";
+import { t } from "../../../../gui/src/i18n"; // 导入国际化函数
 
 import { SelectorUtils } from "./SelectorUtils";
 
@@ -111,11 +112,13 @@ export class GUISelectors {
   }
 
   public static getHistoryNavButton(view: WebView) {
-    return SelectorUtils.getElementByAriaLabel(view, "View History");
+    // 这里需要使用国际化文本
+    return SelectorUtils.getElementByAriaLabel(view, t('chat.viewHistory', 'View History'));
   }
 
   public static getNewSessionNavButton(view: WebView) {
-    return SelectorUtils.getElementByAriaLabel(view, "New Session");
+    // 这里需要使用国际化文本
+    return SelectorUtils.getElementByAriaLabel(view, t('chat.newSession', 'New Session'));
   }
 
   public static async getInputBoxCodeBlockAtIndex(

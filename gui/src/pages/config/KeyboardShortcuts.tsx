@@ -7,6 +7,7 @@ import {
 } from "../../components";
 import { ToolTip } from "../../components/gui/Tooltip";
 import { getPlatform, isJetBrains } from "../../util";
+import { t } from "../../i18n"; // 导入国际化函数
 
 const StyledKeyDiv = styled.div`
   border: 0.5px solid ${lightGray};
@@ -70,69 +71,67 @@ const vscodeShortcuts: KeyboardShortcutProps[] = [
   {
     mac: "⌘ '",
     windows: "⌃ '",
-    description: "Toggle Selected Model",
+    description: t('keyboardShortcuts.toggleSelectedModel', "Toggle Selected Model"),
   },
   {
     mac: "⌘ I",
     windows: "⌃ I",
-    description: "Edit highlighted code",
+    description: t('keyboardShortcuts.editHighlightedCode', "Edit highlighted code"),
   },
   {
     mac: "⌘ L",
     windows: "⌃ L",
-    description:
-      "New Chat / New Chat With Selected Code / Close Continue Sidebar If Chat Already In Focus",
+    description: t('keyboardShortcuts.newChat', "New Chat / New Chat With Selected Code / Close Continue Sidebar If Chat Already In Focus"),
   },
   {
     mac: "⌘ ⌫",
     windows: "⌃ ⌫",
-    description: "Cancel response",
+    description: t('keyboardShortcuts.cancelResponse', "Cancel response"),
   },
   {
     mac: "⌘ ⇧ I",
     windows: "⌃ ⇧ I",
-    description: "Toggle inline edit focus",
+    description: t('keyboardShortcuts.toggleInlineEditFocus', "Toggle inline edit focus"),
   },
   {
     mac: "⌘ ⇧ L",
     windows: "⌃ ⇧ L",
-    description:
-      "Focus Current Chat / Add Selected Code To Current Chat / Close Continue Sidebar If Chat Already In Focus",
+    description: t('keyboardShortcuts.focusCurrentChat', "Focus Current Chat / Add Selected Code To Current Chat / Close Continue Sidebar If Chat Already In Focus"),
   },
   {
     mac: "⌘ ⇧ R",
     windows: "⌃ ⇧ R",
-    description: "Debug Terminal",
+    description: t('keyboardShortcuts.debugTerminal', "Debug Terminal"),
   },
   {
     mac: "⌘ ⇧ ⌫",
     windows: "⌃ ⇧ ⌫",
-    description: "Reject Diff",
+    description: t('keyboardShortcuts.rejectDiff', "Reject Diff"),
   },
   {
     mac: "⌘ ⇧ ⏎",
     windows: "⌃ ⇧ ⏎",
-    description: "Accept Diff",
+    description: t('keyboardShortcuts.acceptDiff', "Accept Diff"),
   },
   {
     mac: "⌥ ⌘ N",
     windows: "Alt ⌃ N",
-    description: "Reject Top Change in Diff",
+    description: t('keyboardShortcuts.rejectTopChangeInDiff', "Reject Top Change in Diff"),
   },
   {
     mac: "⌥ ⌘ Y",
     windows: "Alt ⌃ Y",
-    description: "Accept Top Change in Diff",
+    description: t('keyboardShortcuts.acceptTopChangeInDiff', "Accept Top Change in Diff"),
   },
   {
     mac: "⌘ K ⌘ A",
     windows: "⌃ K ⌃ A",
-    description: "Toggle Autocomplete Enabled",
+    description: t('keyboardShortcuts.toggleAutocompleteEnabled', "Toggle Autocomplete Enabled"),
   },
   {
     mac: "⌘ K ⌘ M",
     windows: "⌃ K ⌃ M",
-    description: "Toggle Full Screen",
+    description: t('keyboardShortcuts.toggleFullScreen', "Toggle Full Screen"),
   },
 ];
 
@@ -140,54 +139,52 @@ const jetbrainsShortcuts: KeyboardShortcutProps[] = [
   {
     mac: "⌘ '",
     windows: "⌃ '",
-    description: "Toggle Selected Model",
+    description: t('keyboardShortcuts.toggleSelectedModel', "Toggle Selected Model"),
   },
   {
     mac: "⌘ I",
     windows: "⌃ I",
-    description: "Edit highlighted code",
+    description: t('keyboardShortcuts.editHighlightedCode', "Edit highlighted code"),
   },
   {
     mac: "⌘ J",
     windows: "⌃ J",
-    description:
-      "New Chat / New Chat With Selected Code / Close Continue Sidebar If Chat Already In Focus",
+    description: t('keyboardShortcuts.newChat', "New Chat / New Chat With Selected Code / Close Continue Sidebar If Chat Already In Focus"),
   },
   {
     mac: "⌘ ⌫",
     windows: "⌃ ⌫",
-    description: "Cancel response",
+    description: t('keyboardShortcuts.cancelResponse', "Cancel response"),
   },
   {
     mac: "⌘ ⇧ I",
     windows: "⌃ ⇧ I",
-    description: "Toggle inline edit focus",
+    description: t('keyboardShortcuts.toggleInlineEditFocus', "Toggle inline edit focus"),
   },
   {
     mac: "⌘ ⇧ J",
     windows: "⌃ ⇧ J",
-    description:
-      "Focus Current Chat / Add Selected Code To Current Chat / Close Continue Sidebar If Chat Already In Focus",
+    description: t('keyboardShortcuts.focusCurrentChat', "Focus Current Chat / Add Selected Code To Current Chat / Close Continue Sidebar If Chat Already In Focus"),
   },
   {
     mac: "⌘ ⇧ ⌫",
     windows: "⌃ ⇧ ⌫",
-    description: "Reject Diff",
+    description: t('keyboardShortcuts.rejectDiff', "Reject Diff"),
   },
   {
     mac: "⌘ ⇧ ⏎",
     windows: "⌃ ⇧ ⏎",
-    description: "Accept Diff",
+    description: t('keyboardShortcuts.acceptDiff', "Accept Diff"),
   },
   {
     mac: "⌥ ⇧ J",
     windows: "Alt ⇧ J",
-    description: "Quick Input",
+    description: t('keyboardShortcuts.quickInput', "Quick Input"),
   },
   {
     mac: "⌥ ⌘ J",
     windows: "Alt ⌃ J",
-    description: "Toggle Sidebar",
+    description: t('keyboardShortcuts.toggleSidebar', "Toggle Sidebar"),
   },
 ];
 
@@ -198,7 +195,7 @@ function KeyboardShortcuts() {
 
   return (
     <div className="flex max-w-[400px] flex-col">
-      <h3 className="mb-2 text-xl">Keyboard shortcuts</h3>
+      <h3 className="mb-2 text-xl">{t('keyboardShortcuts.title', "Keyboard shortcuts")}</h3>
       <div className="flex flex-col items-center justify-center gap-x-3 gap-y-3 p-1">
         {shortcuts.map((shortcut, i) => {
           return (

@@ -1,13 +1,14 @@
 import { useContext } from "react";
 import { ButtonSubtext } from ".";
 import { IdeMessengerContext } from "../context/IdeMessenger";
+import { t } from "../i18n"; // 导入国际化函数
 
 function AddModelButtonSubtext() {
   const ideMessenger = useContext(IdeMessengerContext);
 
   return (
     <ButtonSubtext>
-      This will update your{" "}
+      {t('models.willUpdateYour')}{" "}
       <span
         className="cursor-pointer underline"
         onClick={() =>
@@ -16,7 +17,7 @@ function AddModelButtonSubtext() {
           })
         }
       >
-        config file
+        {t('models.configFile')}
       </span>
     </ButtonSubtext>
   );

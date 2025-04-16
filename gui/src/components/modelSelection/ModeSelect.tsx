@@ -11,6 +11,7 @@ import { modelSupportsTools } from "core/llm/autodetect";
 import { useEffect, useMemo } from "react";
 import styled from "styled-components";
 import { lightGray } from "..";
+import { t } from "../../i18n"; // 导入国际化函数
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { selectDefaultModel } from "../../redux/slices/configSlice";
 import {
@@ -83,6 +84,11 @@ function ModeSelect() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [dispatch, mode, jetbrains]);
 
+  // 获取模式的本地化名称
+  const getLocalizedModeName = (mode: MessageModes) => {
+    return t(`modeSelect.${mode}`, mode.charAt(0).toUpperCase() + mode.slice(1));
+  };
+
   return (
     <Listbox
       value={mode}
@@ -119,7 +125,7 @@ function ModeSelect() {
         >
           {getModeIcon(mode)}
           <span className="hidden sm:block">
-            {mode.charAt(0).toUpperCase() + mode.slice(1)}
+            {getLocalizedModeName(mode)}
           </span>
           <ChevronDownIcon
             className="h-2 w-2 flex-shrink-0"
@@ -130,16 +136,16 @@ function ModeSelect() {
           <ListboxOption value="agent" disabled={!agentModeSupported}>
             <div className="flex flex-row items-center gap-1.5">
               <SparklesIcon className="h-3 w-3" />
-              <span className="">Agent</span>
+              <span className="">{t('modeSelect.agent', "Agent")}</span>
             </div>
             {mode === "agent" && <CheckIcon className="ml-auto h-3 w-3" />}
-            {!agentModeSupported && <span> (Not supported)</span>}
+            {!agentModeSupported && <span> {t('modeSelect.notSupported', "(Not supported)")}</span>}
           </ListboxOption>
 
           <ListboxOption value="chat">
             <div className="flex flex-row items-center gap-1.5">
               <ChatBubbleLeftIcon className="h-3 w-3" />
-              <span className="">Chat</span>
+              <span className="">{t('modeSelect.chat', "Chat")}</span>
               <ShortcutText>{getMetaKeyLabel()}L</ShortcutText>
             </div>
             {mode === "chat" && <CheckIcon className="ml-auto h-3 w-3" />}
@@ -149,7 +155,7 @@ function ModeSelect() {
             <ListboxOption value="edit">
               <div className="flex flex-row items-center gap-1.5">
                 <PencilIcon className="h-3 w-3" />
-                <span className="">Edit</span>
+                <span className="">{t('modeSelect.edit', "Edit")}</span>
                 <ShortcutText>{getMetaKeyLabel()}I</ShortcutText>
               </div>
               {mode === "edit" && <CheckIcon className="ml-auto h-3 w-3" />}
@@ -157,7 +163,7 @@ function ModeSelect() {
           )}
 
           <div className="text-lightgray px-2 py-1">
-            {metaKeyLabel}. for next mode
+            {metaKeyLabel}. {t('modeSelect.forNextMode', "for next mode")}
           </div>
         </ListboxOptions>
       </div>

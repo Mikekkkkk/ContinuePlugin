@@ -9,6 +9,7 @@ import {
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../../../context/Auth";
 import { IdeMessengerContext } from "../../../context/IdeMessenger";
+import { t } from "../../../i18n"; // 导入国际化函数
 import { cycleProfile, selectProfileThunk } from "../../../redux";
 import { useAppDispatch, useAppSelector } from "../../../redux/hooks";
 import {
@@ -70,6 +71,7 @@ const AssistantSelectOption = ({
     onClick();
   }
 
+  // 在 AssistantSelectOption 组件中
   return (
     <ListboxOption
       onMouseEnter={() => setHovered(true)}
@@ -85,7 +87,9 @@ const AssistantSelectOption = ({
             <div className="mr-2 h-4 w-4 flex-shrink-0">
               <AssistantIcon assistant={profile} />
             </div>
-            <span className="line-clamp-1 flex-1">{profile.title}</span>
+            <span className="line-clamp-1 flex-1">
+              {profile.title === "Local Assistant" ? t('assistant.local') : profile.title}
+            </span>
           </div>
           <div className="ml-2 flex items-center">
             {!profile.errors?.length ? (
@@ -126,7 +130,7 @@ const AssistantSelectOption = ({
                   }}
                 />
                 <ToolTip id={`${profile.id}-errors-tooltip`}>
-                  <div className="font-semibold">Errors</div>
+                  <div className="font-semibold">{t('assistant.errors')}</div>
                   {JSON.stringify(profile.errors, null, 2)}
                 </ToolTip>
               </>
@@ -207,7 +211,7 @@ export default function AssistantSelect() {
         <span
           className={`line-clamp-1 select-none ${isLumpToolbarExpanded ? "xs:hidden sm:line-clamp-1" : ""}`}
         >
-          Create your first assistant
+          {t('assistant.create')}
         </span>
       </div>
     );
@@ -229,7 +233,7 @@ export default function AssistantSelect() {
             <span
               className={`line-clamp-1 select-none ${isLumpToolbarExpanded ? "xs:hidden sm:line-clamp-1" : ""}`}
             >
-              {selectedProfile.title}
+              {selectedProfile.title === "Local Assistant" ? t('assistant.local') : selectedProfile.title}
             </span>
           </div>
           <ChevronDownIcon
@@ -269,7 +273,7 @@ export default function AssistantSelect() {
               >
                 <div className="flex flex-row items-center gap-2">
                   <PlusIcon className="h-4 w-4 flex-shrink-0" />
-                  New Assistant
+                  {t('assistant.new')}
                 </div>
               </ListboxOption>
 
@@ -287,7 +291,7 @@ export default function AssistantSelect() {
                 }}
               >
                 <span className="block">
-                  <code>{getMetaKeyLabel()} ⇧ '</code> to toggle
+                  <code>{getMetaKeyLabel()} ⇧ '</code> {t('assistant.toggle')}
                 </span>
                 <div
                   className="flex items-center gap-1"
@@ -302,7 +306,7 @@ export default function AssistantSelect() {
                     <BuildingOfficeIcon className="h-4 w-4" />
                   )}
                   <span className="hover:cursor-pointer hover:underline">
-                    {selectedOrganization?.name || "Personal"}
+                    {selectedOrganization?.name || t('assistant.personal')}
                   </span>
                 </div>
               </div>

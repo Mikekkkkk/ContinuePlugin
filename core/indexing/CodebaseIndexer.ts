@@ -6,6 +6,7 @@ import { IDE, IndexingProgressUpdate, IndexTag } from "../index.js";
 import { extractMinimalStackTraceInfo } from "../util/extractMinimalStackTraceInfo.js";
 import { getIndexSqlitePath, getLanceDbPath } from "../util/paths.js";
 import { findUriInDirs, getUriPathBasename } from "../util/uri.js";
+import { t } from "../../gui/src/i18n/index.js"; // 导入国际化函数
 
 import { ChunkCodebaseIndex } from "./chunk/ChunkCodebaseIndex.js";
 import { CodeSnippetsCodebaseIndex } from "./CodeSnippetsIndex.js";
@@ -197,7 +198,7 @@ export class CodebaseIndexer {
     if (files.length === 0) {
       yield {
         progress: 1,
-        desc: "Indexing Complete",
+        desc: t('indexingStatus.complete', "Indexing Complete"),
         status: "done",
       };
     }
@@ -209,7 +210,7 @@ export class CodebaseIndexer {
       for (const file of files) {
         yield {
           progress,
-          desc: `Indexing file ${file}...`,
+          desc: t('indexingStatus.indexingFile', "Indexing file {0}...", file),
           status: "indexing",
         };
         await this.refreshFile(file, workspaceDirs);
@@ -223,7 +224,7 @@ export class CodebaseIndexer {
 
       yield {
         progress: 1,
-        desc: "Indexing Complete",
+        desc: t('indexingStatus.complete', "Indexing Complete"),
         status: "done",
       };
     } catch (err) {
@@ -240,7 +241,7 @@ export class CodebaseIndexer {
     if (dirs.length === 0) {
       yield {
         progress: 1,
-        desc: "Nothing to index",
+        desc: t('indexingStatus.nothingToIndex', "Nothing to index"),
         status: "done",
       };
       return;
@@ -250,14 +251,14 @@ export class CodebaseIndexer {
     if (config?.disableIndexing) {
       yield {
         progress,
-        desc: "Indexing is disabled in config.json",
+        desc: t('indexingStatus.disabled', "Indexing is disabled in config.json"),
         status: "disabled",
       };
       return;
     } else {
       yield {
         progress,
-        desc: "Starting indexing",
+        desc: t('indexingStatus.starting', "Starting indexing"),
         status: "loading",
       };
     }
@@ -268,7 +269,7 @@ export class CodebaseIndexer {
 
     yield {
       progress,
-      desc: "Starting indexing...",
+      desc: t('indexingStatus.startingWithDots', "Starting indexing..."),
       status: "loading",
     };
     const beginTime = Date.now();
@@ -277,7 +278,7 @@ export class CodebaseIndexer {
       const dirBasename = getUriPathBasename(directory);
       yield {
         progress,
-        desc: `Discovering files in ${dirBasename}...`,
+        desc: t('indexingStatus.discoveringFiles', "Discovering files in {0}...", dirBasename),
         status: "indexing",
       };
       const directoryFiles = [];
@@ -288,7 +289,7 @@ export class CodebaseIndexer {
         if (abortSignal.aborted) {
           yield {
             progress: 0,
-            desc: "Indexing cancelled",
+            desc: t('indexingStatus.cancelled', "Indexing cancelled"),
             status: "cancelled",
           };
           return;
@@ -313,7 +314,7 @@ export class CodebaseIndexer {
           if (abortSignal.aborted) {
             yield {
               progress: 0,
-              desc: "Indexing cancelled",
+              desc: t('indexingStatus.cancelled', "Indexing cancelled"),
               status: "cancelled",
             };
             return;
@@ -339,7 +340,7 @@ export class CodebaseIndexer {
     }
     yield {
       progress: 1,
-      desc: "Indexing Complete",
+      desc: t('indexingStatus.complete', "Indexing Complete"),
       status: "done",
     };
     this.logProgress(beginTime, 0, 1);
@@ -354,7 +355,7 @@ export class CodebaseIndexer {
     }
     return {
       progress: 0,
-      desc: `Indexing failed: ${err}`,
+      desc: t('indexingStatus.failed', "Indexing failed: {0}", err),
       status: "failed",
       debugInfo: extractMinimalStackTraceInfo((err as any)?.stack),
     };
@@ -401,7 +402,7 @@ export class CodebaseIndexer {
   private async *yieldUpdateAndPause(): AsyncGenerator<IndexingProgressUpdate> {
     yield {
       progress: 0,
-      desc: "Indexing Paused",
+      desc: t('indexingStatus.paused', "Indexing Paused"),
       status: "paused",
     };
     while (this.pauseToken.paused) {
@@ -451,7 +452,7 @@ export class CodebaseIndexer {
       };
       yield {
         progress: progress,
-        desc: `Planning changes for ${codebaseIndex.artifactId} index...`,
+        desc: t('indexingStatus.planningChanges', "Planning changes for {0} index...", codebaseIndex.artifactId),
         status: "indexing",
       };
       const [results, lastUpdated, markComplete] =

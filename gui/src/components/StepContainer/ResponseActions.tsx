@@ -1,12 +1,13 @@
 import { BarsArrowDownIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { ChatHistoryItem } from "core";
 import { renderChatMessage } from "core/util/messageContent";
+import { t } from "../../i18n"; // 导入国际化函数
+import { useAppSelector } from "../../redux/hooks";
+import { selectIsInEditMode } from "../../redux/slices/sessionSlice";
 import { CopyIconButton } from "../gui/CopyIconButton";
 import HeaderButtonWithToolTip from "../gui/HeaderButtonWithToolTip";
 import EditActions from "./EditActions";
 import FeedbackButtons from "./FeedbackButtons";
-import { useAppSelector } from "../../redux/hooks";
-import { selectIsInEditMode } from "../../redux/slices/sessionSlice";
 
 export interface ResponseActionsProps {
   isTruncated: boolean;
@@ -34,7 +35,7 @@ export default function ResponseActions({
       {isTruncated && (
         <HeaderButtonWithToolTip
           tabIndex={-1}
-          text="Continue generation"
+          text={t("common.continueGeneration", "Continue generation")}
           onClick={onContinueGeneration}
         >
           <BarsArrowDownIcon className="h-3.5 w-3.5 text-gray-500" />
@@ -43,7 +44,7 @@ export default function ResponseActions({
 
       <HeaderButtonWithToolTip
         testId={`delete-button-${index}`}
-        text="Delete"
+        text={t("common.delete", "Delete")}
         tabIndex={-1}
         onClick={onDelete}
       >

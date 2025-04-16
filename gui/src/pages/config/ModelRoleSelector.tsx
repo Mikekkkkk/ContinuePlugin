@@ -10,6 +10,7 @@ import {
   ListboxOptions,
   Transition,
 } from "../../components/ui";
+import { t } from "../../i18n"; // 导入国际化函数
 import { fontSize } from "../../util";
 
 interface ModelRoleSelectorProps {
@@ -53,10 +54,13 @@ const ModelRoleSelector = ({
             className={`bg-vsc-editor-background hover:bg-list-active hover:text-list-active-foreground w-full justify-between`}
           >
             {models.length === 0 ? (
-              <span className="text-lightgray line-clamp-1 italic">{`No ${displayName} models${["Chat", "Apply", "Edit"].includes(displayName) ? ". Using chat model" : ""}`}</span>
+              <span className="text-lightgray line-clamp-1 italic">
+                {t('modelRoles.noModels', displayName)}
+                {["Chat", "Apply", "Edit"].includes(displayName) ? t('modelRoles.usingChatModel') : ""}
+              </span>
             ) : (
               <span className="line-clamp-1">
-                {selectedModel?.title ?? `Select ${displayName} model`}
+                {selectedModel?.title ?? t('models.selectModel', displayName)}
               </span>
             )}
             {models.length ? (

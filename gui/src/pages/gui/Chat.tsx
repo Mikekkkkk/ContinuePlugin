@@ -28,6 +28,7 @@ import AcceptRejectAllButtons from "../../components/StepContainer/AcceptRejectA
 import { TabBar } from "../../components/TabBar/TabBar";
 import { IdeMessengerContext } from "../../context/IdeMessenger";
 import { useWebviewListener } from "../../hooks/useWebviewListener";
+import { t } from "../../i18n"; // 导入国际化函数
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { selectUseHub } from "../../redux/selectors";
 import { selectCurrentToolCall } from "../../redux/selectors/selectCurrentToolCall";
@@ -84,12 +85,12 @@ function fallbackRender({ error, resetErrorBoundary }: any) {
       className="px-2"
       style={{ backgroundColor: vscBackground }}
     >
-      <p>Something went wrong:</p>
+      <p>{t('chat.somethingWentWrong')}:</p>
       <pre style={{ color: "red" }}>{error.message}</pre>
       <pre style={{ color: lightGray }}>{error.stack}</pre>
 
       <div className="text-center">
-        <Button onClick={resetErrorBoundary}>Restart</Button>
+        <Button onClick={resetErrorBoundary}>{t('chat.restart')}</Button>
       </div>
     </div>
   );
@@ -160,7 +161,7 @@ export function Chat() {
     ) => {
       if (toolCallState?.status === "generated") {
         return console.error(
-          "Cannot submit message while awaiting tool confirmation",
+          t('chat.cannotSubmitWhileAwaitingTool')
         );
       }
       if (defaultModel?.provider === "free-trial") {
@@ -174,7 +175,7 @@ export function Chat() {
           // So that something happens if in new chat
           ideMessenger.ide.showToast(
             "error",
-            "You've reached the free trial limit. Please configure a model to continue.",
+            t('chat.freeTrialLimitReached')
           );
 
           // Card in chat will only show if no history
@@ -232,7 +233,7 @@ export function Chat() {
 
   async function handleSingleRangeEditOrInsertion(editorState: JSONContent) {
     if (!defaultModel) {
-      console.error("No selected chat model");
+      console.error(t('chat.noSelectedModel'));
       return;
     }
     const [contextItems, __, userInstructions] = await resolveEditorContent({
@@ -428,7 +429,7 @@ export function Chat() {
                     className="flex items-center gap-2"
                   >
                     <ArrowLeftIcon className="h-3 w-3" />
-                    <span className="text-xs">Last Session</span>
+                    <span className="text-xs">{t('chat.lastSession')}</span>
                   </NewSessionButton>
                 </div>
               )}

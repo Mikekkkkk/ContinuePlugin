@@ -6,6 +6,7 @@ import { useContext } from "react";
 import { GhostButton } from "../../..";
 import { useAuth } from "../../../../context/Auth";
 import { IdeMessengerContext } from "../../../../context/IdeMessenger";
+import { t } from "../../../../i18n"; // 导入国际化函数
 import { useAppDispatch } from "../../../../redux/hooks";
 import {
   setDialogMessage,
@@ -22,11 +23,10 @@ export function ExploreBlocksButton(props: { blockType: string }) {
   const isLocal = selectedProfile?.profileType === "local";
 
   const Icon = isLocal ? PlusIcon : ArrowTopRightOnSquareIcon;
-  const text = `${isLocal ? "Add" : "Explore"} ${
-    props.blockType === "mcpServers"
-      ? "MCP Servers"
-      : props.blockType.charAt(0).toUpperCase() + props.blockType.slice(1)
-  }`;
+  // 使用国际化函数获取按钮文本
+  const text = isLocal 
+    ? t(`${props.blockType}.add`) 
+    : t(`${props.blockType}.explore`);
 
   const handleClick = () => {
     if (isLocal) {

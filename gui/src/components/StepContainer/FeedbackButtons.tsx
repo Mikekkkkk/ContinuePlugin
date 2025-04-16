@@ -7,6 +7,7 @@ import { ChatHistoryItem } from "core";
 import { useState, useContext } from "react";
 import { IdeMessengerContext } from "../../context/IdeMessenger";
 import { useAppSelector } from "../../redux/hooks";
+import { t } from "../../i18n"; // 导入国际化函数
 
 export interface FeedbackButtonsProps {
   item: ChatHistoryItem;
@@ -36,7 +37,7 @@ export default function FeedbackButtons({ item }: FeedbackButtonsProps) {
   return (
     <>
       <HeaderButtonWithToolTip
-        text="Helpful"
+        text={t("common.helpful", "Helpful")}
         tabIndex={-1}
         onClick={() => sendFeedback(true)}
       >
@@ -45,7 +46,7 @@ export default function FeedbackButtons({ item }: FeedbackButtonsProps) {
         />
       </HeaderButtonWithToolTip>
       <HeaderButtonWithToolTip
-        text="Unhelpful"
+        text={t("common.unhelpful", "Unhelpful")}
         tabIndex={-1}
         onClick={() => sendFeedback(false)}
       >

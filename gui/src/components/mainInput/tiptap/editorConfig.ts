@@ -15,6 +15,7 @@ import { IIdeMessenger } from "../../../context/IdeMessenger";
 import { useSubmenuContextProviders } from "../../../context/SubmenuContextProviders";
 import { useInputHistory } from "../../../hooks/useInputHistory";
 import useUpdatingRef from "../../../hooks/useUpdatingRef";
+import { t } from "../../../i18n";
 import { useAppSelector } from "../../../redux/hooks";
 import { selectUseActiveFile } from "../../../redux/selectors";
 import { selectDefaultModel } from "../../../redux/slices/configSlice";
@@ -48,8 +49,8 @@ export function getPlaceholderText(
   }
 
   return historyLength === 0
-    ? "Ask anything, '/' for prompts, '@' to add context"
-    : "Ask a follow-up";
+    ? t('chat.placeholder')
+    : t('chat.followUp');
 }
 
 /**

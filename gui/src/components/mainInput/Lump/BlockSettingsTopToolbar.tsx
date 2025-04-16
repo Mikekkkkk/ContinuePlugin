@@ -11,6 +11,7 @@ import {
 import { vscBadgeBackground, vscBadgeForeground } from "../..";
 import { useAppDispatch, useAppSelector } from "../../../redux/hooks";
 import { toggleBlockSettingsToolbar } from "../../../redux/slices/uiSlice";
+import { t } from "../../../i18n"; // 导入国际化函数
 import { fontSize } from "../../../util";
 import AssistantSelect from "../../modelSelection/platform/AssistantSelect";
 import HoverItem from "../InputToolbar/bottom/HoverItem";
@@ -31,12 +32,12 @@ interface Section {
 }
 
 const sections: Section[] = [
-  { id: "models", tooltip: "Models", icon: CubeIcon },
-  { id: "rules", tooltip: "Rules", icon: PencilIcon },
-  { id: "docs", tooltip: "Docs", icon: BookOpenIcon },
-  { id: "prompts", tooltip: "Prompts", icon: ChatBubbleLeftIcon },
-  { id: "tools", tooltip: "Tools", icon: WrenchScrewdriverIcon },
-  { id: "mcp", tooltip: "MCP", icon: Squares2X2Icon },
+  { id: "models", tooltip: t('models.title'), icon: CubeIcon },
+  { id: "rules", tooltip: t('rules.title'), icon: PencilIcon },
+  { id: "docs", tooltip: t('docs.title'), icon: BookOpenIcon },
+  { id: "prompts", tooltip: t('prompts.title'), icon: ChatBubbleLeftIcon },
+  { id: "tools", tooltip: t('tools.title'), icon: WrenchScrewdriverIcon },
+  { id: "mcp", tooltip: t('mcpServers.title'), icon: Squares2X2Icon },
 ];
 
 function BlockSettingsToolbarIcon(props: BlockSettingsToolbarIcon) {
@@ -104,7 +105,7 @@ export function BlockSettingsTopToolbar(props: BlockSettingsTopToolbarProps) {
         <BlockSettingsToolbarIcon
           className="-ml-1.5"
           icon={isExpanded ? ChevronLeftIcon : EllipsisHorizontalIcon}
-          tooltip={isExpanded ? "Collapse sections" : "Expand sections"}
+          tooltip={isExpanded ? t('common.collapseSections') : t('common.expandSections')}
           isSelected={false}
           onClick={handleEllipsisClick}
         />

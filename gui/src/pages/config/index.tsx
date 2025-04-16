@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PageHeader } from "../../components/PageHeader";
 import { useNavigationListener } from "../../hooks/useNavigationListener";
+import { t } from "../../i18n"; // 导入国际化函数
 import { fontSize } from "../../util";
 import { AccountButton } from "./AccountButton";
 import { HelpCenterSection } from "./HelpCenterSection";
@@ -30,19 +31,19 @@ function ConfigPage() {
   const tabs: TabOption[] = [
     {
       id: "settings",
-      label: "Settings",
+      label: t('configTabs.settings', "Settings"),
       component: <UserSettingsForm />,
       icon: <Cog6ToothIcon className="xs:h-4 xs:w-4 h-3 w-3 flex-shrink-0" />,
     },
     {
       id: "indexing",
-      label: "Indexing",
+      label: t('configTabs.indexing', "Indexing"),
       component: <IndexingSettingsSection />,
       icon: <CircleStackIcon className="xs:h-4 xs:w-4 h-3 w-3 flex-shrink-0" />,
     },
     {
       id: "help",
-      label: "Help",
+      label: t('configTabs.help', "Help"),
       component: <HelpCenterSection />,
       icon: (
         <QuestionMarkCircleIcon className="xs:h-4 xs:w-4 h-3 w-3 flex-shrink-0" />
@@ -50,7 +51,7 @@ function ConfigPage() {
     },
     {
       id: "shortcuts",
-      label: "Shortcuts",
+      label: t('configTabs.shortcuts', "Shortcuts"),
       component: <KeyboardShortcuts />,
       icon: <AcademicCapIcon className="xs:h-4 xs:w-4 h-3 w-3 flex-shrink-0" />,
     },
@@ -62,7 +63,7 @@ function ConfigPage() {
         <PageHeader
           showBorder
           onTitleClick={() => navigate("/")}
-          title="Chat"
+          title={t('chat.newChat', "Chat")}
           rightContent={<AccountButton />}
         />
 

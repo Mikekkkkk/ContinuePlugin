@@ -12,6 +12,7 @@ import { defaultBorderRadius, lightGray } from "..";
 import { useAuth } from "../../context/Auth";
 import { IdeMessengerContext } from "../../context/IdeMessenger";
 import AddModelForm from "../../forms/AddModelForm";
+import { t } from "../../i18n"; // 导入国际化函数
 import { useAppSelector } from "../../redux/hooks";
 import {
   selectDefaultModel,
@@ -101,7 +102,7 @@ function ModelOption({
               {option.title}
               {showMissingApiKeyMsg && (
                 <span className="ml-2 text-[10px] italic">
-                  (Missing API key)
+                  ({t('models.missingApiKey')})
                 </span>
               )}
             </span>
@@ -209,7 +210,7 @@ function ModelSelect() {
           className="h-[18px] gap-1 border-none text-gray-400"
         >
           <span className="line-clamp-1 hover:brightness-110">
-            {modelSelectTitle(defaultModel) || "Select model"}
+            {modelSelectTitle(defaultModel) ||  t('models.select')}
           </span>
           <ChevronDownIcon
             className="h-2 w-2 flex-shrink-0 hover:brightness-110"
@@ -239,14 +240,14 @@ function ModelSelect() {
                 >
                   <div className="flex items-center py-0.5">
                     <PlusIcon className="mr-2 h-3 w-3" />
-                    Add Chat model
+                    {t('models.add')}
                   </div>
                 </ListboxOption>
               </>
             )}
 
             <span className="block px-2 py-1" style={{ color: lightGray }}>
-              {getMetaKeyLabel()}' to toggle model
+              {getMetaKeyLabel()}' {t('models.toggleHint')}
             </span>
           </div>
         </ListboxOptions>

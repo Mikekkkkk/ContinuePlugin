@@ -1,6 +1,7 @@
 import { screen } from "@testing-library/dom";
 import { renderWithProviders } from "../../util/test/render";
 import HistoryPage from "./index";
+import { t } from "../../i18n"; // 导入国际化函数
 
 const navigateFn = vi.fn();
 
@@ -16,7 +17,7 @@ describe("history Page test", () => {
   it("History text is existed after render", () => {
     renderWithProviders(<HistoryPage />);
     expect(
-      screen.getByText("All session data is saved in ~/.continue/sessions"),
+      screen.getByText(t('history.sessionDataSaved', "All session data is saved in ~/.continue/sessions")),
     ).toBeInTheDocument();
   });
 });

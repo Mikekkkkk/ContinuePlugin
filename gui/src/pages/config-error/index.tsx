@@ -26,14 +26,14 @@ export default function ConfigErrorPage() {
         }}
       >
         <ArrowLeftIcon className="ml-3 inline-block h-3 w-3 cursor-pointer" />
-        <span className="m-2 inline-block text-sm font-bold">Chat</span>
+        <span className="m-2 inline-block text-sm font-bold">聊天</span>
       </div>
 
       <div className="gap-2 divide-x-0 divide-y-2 divide-solid divide-zinc-700 px-4">
         <div className="py-5">
-          <h3 className="mb-2 mt-0 text-xl">Config Errors</h3>
+          <h3 className="mb-2 mt-0 text-xl">配置错误</h3>
           <p className="text-md mb-4">
-            Please resolve the following errors in your assistant configuration.
+            请解决您的助手配置中的以下错误。
           </p>
           <div className="flex flex-col gap-5">
             {sortedErrors.length > 0 ? (
@@ -54,7 +54,7 @@ export default function ConfigErrorPage() {
                     )}
                     <p className="m-0 whitespace-pre-wrap">
                       <strong>
-                        {error.fatal ? "Fatal Error:" : "Warning:"}
+                        {error.fatal ? "致命错误:" : "警告:"}
                       </strong>{" "}
                       {error.message}
                     </p>

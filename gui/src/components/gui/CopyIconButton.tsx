@@ -1,6 +1,7 @@
 import { CheckIcon, ClipboardIcon } from "@heroicons/react/24/outline";
 import HeaderButtonWithToolTip from "./HeaderButtonWithToolTip";
 import useCopy from "../../hooks/useCopy";
+import { t } from "../../i18n"; // 导入国际化函数
 
 interface CopyIconButtonProps {
   text: string | (() => string);
@@ -24,7 +25,7 @@ export function CopyIconButton({
       <HeaderButtonWithToolTip
         tooltipPlacement={tooltipPlacement}
         tabIndex={tabIndex}
-        text={copied ? "Copied" : "Copy"}
+        text={copied ? t("common.copied", "Copied") : t("common.copy", "Copy")}
         onClick={copyText}
       >
         {copied ? (

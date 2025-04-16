@@ -1,4 +1,5 @@
 import { IndexingProgressUpdate } from "core";
+import { t } from "../../../i18n"; // 导入国际化函数
 
 export interface IndexingProgressSubtextProps {
   update: IndexingProgressUpdate;
@@ -9,13 +10,13 @@ const STATUS_TO_SUBTITLE_TEXT: Record<
   IndexingProgressUpdate["status"],
   string | undefined
 > = {
-  done: "Click to re-index",
+  done: t('indexingProgressSubtext.clickToReindex', "Click to re-index"),
   loading: "",
-  indexing: "Click to pause",
-  paused: "Click to resume",
-  failed: "Click to retry",
-  disabled: "Click to open assistant configuration",
-  cancelled: "Click to restart",
+  indexing: t('indexingProgressSubtext.clickToPause', "Click to pause"),
+  paused: t('indexingProgressSubtext.clickToResume', "Click to resume"),
+  failed: t('indexingProgressSubtext.clickToRetry', "Click to retry"),
+  disabled: t('indexingProgressSubtext.clickToOpenConfig', "Click to open assistant configuration"),
+  cancelled: t('indexingProgressSubtext.clickToRestart', "Click to restart"),
 };
 
 function IndexingProgressSubtext({

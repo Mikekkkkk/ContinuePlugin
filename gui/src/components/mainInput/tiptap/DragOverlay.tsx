@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { HoverDiv, HoverTextDiv } from "./StyledComponents";
+import { t } from "../../../i18n";
 
 interface DragOverlayProps {
   show: boolean;

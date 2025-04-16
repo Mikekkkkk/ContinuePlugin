@@ -32,6 +32,7 @@ import ModelSelect from "../modelSelection/ModelSelect";
 import ModeSelect from "../modelSelection/ModeSelect";
 import { useFontSize } from "../ui/font";
 import HoverItem from "./InputToolbar/bottom/HoverItem";
+import { t } from "../../i18n"; // 导入国际化函数
 
 const StyledDiv = styled.div<{ isHidden?: boolean }>`
   padding-top: 4px;
@@ -156,7 +157,7 @@ function InputToolbar(props: InputToolbarProps) {
                       }}
                     />
                     <ToolTip id="image-tooltip" place="top-middle">
-                      Attach an image
+                      {t('inputToolbar.attachImage', "Attach an image")}
                     </ToolTip>
                   </HoverItem>
                 </>
@@ -169,7 +170,7 @@ function InputToolbar(props: InputToolbarProps) {
                 />
 
                 <ToolTip id="add-context-item-tooltip" place="top-middle">
-                  Add context (files, docs, urls, etc.)
+                  {t('inputToolbar.addContext', "Add context (files, docs, urls, etc.)")}
                 </ToolTip>
               </HoverItem>
             )}
@@ -189,7 +190,7 @@ function InputToolbar(props: InputToolbarProps) {
               {props.activeKey === "Alt" ? (
                 <HoverItem className="underline">
                   {`${getAltKeyLabel()}⏎
-                  ${useActiveFile ? "No active file" : "Active file"}`}
+                  ${useActiveFile ? t('inputToolbar.noActiveFile', "No active file") : t('inputToolbar.activeFile', "Active file")}`}
                 </HoverItem>
               ) : (
                 <HoverItem
@@ -202,10 +203,10 @@ function InputToolbar(props: InputToolbarProps) {
                   }
                 >
                   <span data-tooltip-id="add-codebase-context-tooltip">
-                    {getMetaKeyLabel()}⏎ @codebase
+                    {getMetaKeyLabel()}⏎ @{t('inputToolbar.codebase', "codebase")}
                   </span>
                   <ToolTip id="add-codebase-context-tooltip" place="top-end">
-                    Submit with the codebase as context ({getMetaKeyLabel()}⏎)
+                    {t('inputToolbar.submitWithCodebase', "Submit with the codebase as context")} ({getMetaKeyLabel()}⏎)
                   </ToolTip>
                 </HoverItem>
               )}
@@ -225,7 +226,7 @@ function InputToolbar(props: InputToolbarProps) {
               }}
             >
               <span>
-                <i>Esc</i> to exit
+                <i>Esc</i> {t('inputToolbar.escToExit', "to exit")}
               </span>
             </HoverItem>
           )}
@@ -244,7 +245,7 @@ function InputToolbar(props: InputToolbarProps) {
             disabled={isEnterDisabled}
           >
             <span className="hidden md:inline">
-              ⏎ {props.toolbarOptions?.enterText ?? "Enter"}
+              ⏎ {props.toolbarOptions?.enterText ?? t('inputToolbar.enter', "Enter")}
             </span>
             <span className="md:hidden">⏎</span>
           </EnterButton>

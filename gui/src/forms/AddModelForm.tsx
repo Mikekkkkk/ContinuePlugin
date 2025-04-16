@@ -7,6 +7,7 @@ import AddModelButtonSubtext from "../components/AddModelButtonSubtext";
 import Alert from "../components/gui/Alert";
 import ModelSelectionListbox from "../components/modelSelection/ModelSelectionListbox";
 import { IdeMessengerContext } from "../context/IdeMessenger";
+import { t } from "../i18n"; // 导入国际化函数
 import {
   ProviderInfo,
   providers,
@@ -129,25 +130,22 @@ function AddModelForm({
     <FormProvider {...formMethods}>
       <form onSubmit={formMethods.handleSubmit(onSubmit)}>
         <div className="mx-auto max-w-md p-6">
-          <h1 className="mb-0 text-center text-2xl">Add Chat model</h1>
+          <h1 className="mb-0 text-center text-2xl">{t('models.add')}</h1>
           {!hideFreeTrialLimitMessage && hasPassedFTL() && (
             <p className="text-sm text-gray-400">
-              You've reached the free trial limit of {FREE_TRIAL_LIMIT_REQUESTS}{" "}
-              free inputs. To keep using Continue, you can either use your own
-              API key, or use a local LLM. To read more about the options, see
-              our{" "}
+              {t('models.freeTrialLimit', FREE_TRIAL_LIMIT_REQUESTS)}
               <a
                 onClick={() => ideMessenger.post("openUrl", CONTINUE_SETUP_URL)}
               >
-                documentation
+                {t('models.documentation')}
               </a>
-              .
+              。
             </p>
           )}
 
           <div className="my-8 flex flex-col gap-6">
             <div>
-              <label className="block text-sm font-medium">Provider</label>
+              <label className="block text-sm font-medium">{t('models.provider')}</label>
               <ModelSelectionListbox
                 selectedProvider={selectedProvider}
                 setSelectedProvider={(val: DisplayInfo) => {
@@ -162,23 +160,23 @@ function AddModelForm({
                 otherOptions={otherProviders}
               />
               <InputSubtext className="mb-0">
-                Don't see your provider?{" "}
+                {t('models.dontSeeProvider')}{" "}
                 <a
                   className="cursor-pointer text-inherit underline hover:text-inherit"
                   onClick={() =>
                     ideMessenger.post("openUrl", MODEL_PROVIDERS_URL)
                   }
                 >
-                  Click here
+                  {t('models.clickHere')}
                 </a>{" "}
-                to view the full list
+                {t('models.viewFullList')}
               </InputSubtext>
             </div>
 
             {selectedProvider.downloadUrl && (
               <div>
                 <label className="mb-1 block text-sm font-medium">
-                  Install provider
+                  {t('models.installProvider')}
                 </label>
 
                 <StyledActionButton onClick={onClickDownloadProvider}>
@@ -191,7 +189,7 @@ function AddModelForm({
             )}
 
             <div>
-              <label className="block text-sm font-medium">Model</label>
+              <label className="block text-sm font-medium">{t('models.model')}</label>
               <ModelSelectionListbox
                 selectedProvider={selectedModel}
                 setSelectedProvider={(val: DisplayInfo) => {
@@ -219,10 +217,9 @@ function AddModelForm({
             {selectedModel.params.model.startsWith("codestral") && (
               <div className="my-2">
                 <Alert>
-                  <p className="m-0 text-sm font-bold">Codestral API key</p>
+                  <p className="m-0 text-sm font-bold">Codestral API 密钥</p>
                   <p className="m-0 mt-1">
-                    Note that codestral requires a different API key from other
-                    Mistral models
+                    请注意，codestral 需要与其他 Mistral 模型不同的 API 密钥
                   </p>
                 </Alert>
               </div>
@@ -232,12 +229,12 @@ function AddModelForm({
               <div>
                 <>
                   <label className="mb-1 block text-sm font-medium">
-                    API key
+                    {t('models.apiKey')}
                   </label>
                   <Input
                     id="apiKey"
                     className="w-full"
-                    placeholder={`Enter your ${selectedProvider.title} API key`}
+                    placeholder={t('models.enterApiKey', selectedProvider.title)}
                     {...formMethods.register("apiKey")}
                   />
                   <InputSubtext className="mb-0">
@@ -252,9 +249,9 @@ function AddModelForm({
                         }
                       }}
                     >
-                      Click here
+                      {t('models.clickHere')}
                     </a>{" "}
-                    to create a {selectedProvider.title} API key
+                    {t('models.createApiKey', selectedProvider.title)}
                   </InputSubtext>
                 </>
               </div>
@@ -290,7 +287,7 @@ function AddModelForm({
 
           <div className="mt-4 w-full">
             <Button type="submit" className="w-full" disabled={isDisabled()}>
-              Connect
+              {t('models.connect')}
             </Button>
             <AddModelButtonSubtext />
           </div>
